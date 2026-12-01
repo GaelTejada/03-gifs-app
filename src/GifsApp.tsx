@@ -1,24 +1,22 @@
-import { mockGifs } from "./mock-data/gifs.mock"
+
 import { CustomHeader } from "./shared/components/CustomHeader"
 import { PreviousSearches } from "./gifs/components/PreviousSearches"
 import { SearchBar } from "./shared/components/SearchBar"
 import { GifsList } from "./gifs/components/GifsList"
-import { useState } from "react"
+
+
+
+import {useGifs} from "./gifs/hooks/useGifs"
 
 
 export const GifsApp = () => {
 
-  const [previousTerms, setPreviousTerms] = useState(['the office']);
-  const handleTermClicked = (term:string) =>{
-    console.log({term});
-  };
+const {gifs, handleSearch, handleTermClicked, previousTerms} =useGifs();
+   {   
 
-  const handleSearch= (query: string) =>{
-    if(query === null){
-      
     }
 
-  }
+  
   return (
     <>
     {/* Header */}
@@ -72,7 +70,7 @@ export const GifsApp = () => {
          {/* Gifs */}
          {/* {GifsList: Props => gifs:Gif[]} */}
 
-          <GifsList gifs={mockGifs}/>
+          <GifsList gifs={gifs}/>
 
          {/* <div className="gifs-container">
             {
